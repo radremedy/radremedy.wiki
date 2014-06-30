@@ -11,6 +11,10 @@ and creates and saves database records from them. That way the scraper doesn't
 know about the database and the database models aren't structured around the
 scrapers.
 
+```
+from radrecord import rad_record
+```
+
 Use the `rad_record` function to create new records. It allows you to create
 objects without specifying all of the fields.
 ```
