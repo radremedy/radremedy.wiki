@@ -1,5 +1,5 @@
 As of July 2, 2014
-======
+=
 
 Ok so here is where we stand. All the code lives under the `remedy` directory. `radremedy.py` is the file that launches the server and handles the application routing. When a user visits a page, say: `/login`, a route handler is fired: `@app.route('/login')`. The function at this handler can perform any business logic, but it has to return something. Most of the time we will return a rendered view from `templates`. These templates are modular pieces that are fit together like a puzzle. Any experience with templating or PHP should suffice to understand this. 
 
@@ -30,4 +30,48 @@ For example `get_save_data.py` imports the database and scrapers, runs them, and
 
 Now that you better understand what we are doing so far, we need to talk about what we need to do.
 
+Data Policy
+==
+
+We need to discuss a data policy. In two different occasions, did developers have to flinch before doing something.
+
+1. When @wilbertom was importing data, he pushed the code, but this code won't work until a `RAD_DATA_BASE` environment variable is set. To have the `bootstrap.py` code work, one must have a copy of the dropbox folder. Not everyone has access to it. One option is to bake the data into the importer or place it on a github repository too. We cannot do this unless we know all data is public. *This might be a non issue depending on how we structure the data importing and updating. More about that on the bottom*.
+2. When @AllieDeford wrote the code to have a RESTFul API. She couldn't actually expose the data on the database because she wasn't sure on our policy.
+
+So we need to talk about how much of our data we are willing to expose in raw form and how many of our data sources allow us to expose the data in raw form. So far I think we have permission to expose all data. As @radremedy/owners pointed out, in the future some data source might wish for their raw data to stay private.
+
+Above "raw form" means the actual dropbox folder and in an API.
+
+Yet we need an API for multiple reasons.
+
+1. Avoid other people scraping us.
+2. Good karma.
+3. Of value to the academic community.
+4. Future proof. Say we decide to write a native phone application. How do we get access to it? The best way would be a RESTFul API.
+
+One solution could be to add a `visible` column to the records in the database. Then in the API only expose the `visible` records. That way if we can't publish some in the future, it would be hidden. And in the phone application scenario add some API authentication to access the private data.
+
+Views
+==
+
+Most of the views in the mockups have been implemented, but there might be a redesign. So for now those won't be touched. What could be implemented is their logic. So for example in the `find-a-provider` page. We can make it so that searching actually searches. Right now it's all static.
+
+Models and RAD Record
+==
+
+*We need the entire team to agree on a the [common record format](https://github.com/radremedy/radremedy/wiki/RAD-Record-Format)*. From this format we can construct the database models. The database has "migrations", so changing them later on wouldn't be a problem. But the less we do this the less code we write. Most of the future depends on this format!
+
+Another thing that can be done in the database is adding other models like `User` or `Settings`. We don't have a formal description of what we want those to be. We can deduce a lot of it from the views though. So:
+*We need a plan for the other models*.
+
+
+Tests
+==
+
+We need tests! Better to start writing for them *now*! All the individual components should be tested too.
+
+Data Flow
+==
+
+This is the mother of all decisions from my point of view.
 
