@@ -1,1 +1,1 @@
-[Moved](https://github.com/radremedy/radremedy/wiki)
+[Moved to the home page :p ](https://github.com/radremedy/radremedy/wiki)
