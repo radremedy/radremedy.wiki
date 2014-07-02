@@ -1,30 +1,33 @@
 ```
-├── CONTRIBUTING.md - Info about helping in the project
+├── CONTRIBUTING.md - Info on helping with the project
 ├── LICENSE - MIT
-├── README.md - Information to get started
-├── remedy - The web application
-│   ├── config.py - Configurations for the web application
-│   ├── rad - The database codebase
-│   │   ├── db
-│   │   │   ├── migrations - Database migrations using Alembic
-│   │   │   │   └── versions - Database migration files
-│   │   │   ├── models.py - The models(structure) for the database
-│   │   │   └── rad.db - SQLite database, will be removed for postgres
-│   │   ├── get_save_data.py - Runs all scrapers and saves them to the database
-│   │   └── scrapinglib - Code for different scrapers and data sources
-│   │       ├── howardbrown.py - Howard Brown website scraper
-│   ├── radremedy.py - The main entry point for the web application
-│   ├── search.py - Code that will control different website search and forms logic
-│   ├── static - Static files and assets
-│   │   ├── css - CSS files
-│   │   │   └── remedy.css - Main look for the website built on top of bootstrap
-│   │   ├── fonts - Custom fonts for the website
-│   │   ├── img - Some images and Icons
-│   │   ├── js - Javascript libraries and code
-│   │   └── mockups - Design Mock ups for the website
-│   └── templates - Templates and components for the website used by Flask(coded in Jinja)
-├── requirements.txt - Project requirements
-├── scripts - Some scripts to ease actions
-│   ├── bootstrap.py - Ran to create some records for the database, ran once
-└── STRUCTURE.md - This file
+├── README.md - Get started with the project
+├── remedy - Source code
+│   ├── api_manager.py - Restful API code
+│   ├── bootstrap.py - Upload some initial data
+│   ├── config.py - Configuration for the web application
+│   ├── data_importer - Component for importing data
+│   │   ├── data_importer.py - Main code for importing data
+│   ├── get_save_data.py - 
+│   ├── rad - Database code base
+│   │   ├── db_fun.py - Functions helping with the database
+│   │   ├── migrations - Versions for the database
+│   │   ├── models.py - The structure of the database
+│   │   └── rad.db - SQLite database (will be replaced with PostgreSQL)
+│   ├── radremedy.py - Main entry point to running the web app
+│   ├── scrapers - Scraper code
+│   │   ├── howardbrown.py - Scrapes howardbrown
+│   │   ├── parse_helpers.py - Things to help scrapers
+│   │   ├── scraper.py - Class that a scraper should subclass
+│   ├── search.py - Will control the searching logic
+│   ├── static - Static assets
+│   │   ├── css - Styles
+│   │   │   └── remedy.css - Main look for the website
+│   │   ├── fonts - Fonts
+│   │   ├── img - Images
+│   │   ├── js - Client side code
+│   │   └── mockups - The way the website should look like
+│   └── templates - Views for the website
+├── requirements.txt - Dependencies for the project
+└── scripts - Other stuff from the hackathon (will be moved around)
 ```
