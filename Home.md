@@ -1,3 +1,5 @@
+*If you edit the wiki let the team know. That way we can all stay up to date.*
+
 # RAD
 
 This document outlines parts of the Rad Remedy project. I think it would be good to have so that people can work concurrently on different parts of the system.
