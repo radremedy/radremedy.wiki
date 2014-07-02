@@ -1,3 +1,5 @@
+These are partly to let new people in the project understand what we are working on and to let current tech people know what we will be talking about in our next hangout. 
+
 As of July 2, 2014
 =
 
