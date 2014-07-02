@@ -42,7 +42,10 @@ Data Policy
 We need to discuss a data policy. In two different occasions, developers flinched before doing something.
 
 1. When @wilbertom was importing data, he pushed the code, but this code won't work until a `RAD_DATA_BASE` environment variable is set. To have the `bootstrap.py` code work, one must have a copy of the dropbox folder. Not everyone has access to it. One option is to bake the data into the importer or place it on a github repository too. We cannot do this unless we know all data is public. *This might be a non issue depending on how we structure the data importing and updating. More about that on the bottom*.
+
 2. When @AllieDeford wrote the code to have a RESTFul API. She couldn't actually expose the data on the database because she wasn't sure how much she could show.
+
+> I think there definitely needs to be a database discussion, sooner rather than later. I'm not really sure where the best place to have that is, but we (You, me, and Catherine probably) need to decide what kinds of database models we want to have, and what fields those should have. Additionally, we should talk about what is visible via our API to everyone, what is visible with authentication, and what isn't available at all. Once those decisions are made, I can more properly set up the API manager-- it's pretty bare bones right now.
 
 So we need to talk about how much of our data we are willing to expose in raw form and how many of our data sources allow us to expose the data in raw form. So far I think we have permission to expose all data. As @radremedy/owners pointed out, in the future some data source might wish for their raw data to stay private.
 
