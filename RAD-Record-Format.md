@@ -1,3 +1,19 @@
+## Quick List
+* Name - Needed
+* Street
+* City
+* State
+* Country
+* Zip Code
+* Email
+* Phone
+* Fax
+* URL
+* Description
+* Source
+* Category Name
+* Procedure Type
+
 The RAD record format defines what a flat record should look like. It's
 an unifying format that is used through out the application.
 
