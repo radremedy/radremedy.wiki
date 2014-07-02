@@ -46,6 +46,8 @@ We need to discuss a data policy. In two different occasions, developers flinche
 
 So we need to talk about how much of our data we are willing to expose in raw form and how many of our data sources allow us to expose the data in raw form. So far I think we have permission to expose all data. As @radremedy/owners pointed out, in the future some data source might wish for their raw data to stay private.
 
+> At this point, it can be public. We might come across an org that wants to keep that data proprietary, and if that is the case, then we will just stick that data in a private folder.
+
 Above "raw form" means the actual dropbox folder and in an API.
 
 Yet we need an API for multiple reasons.
