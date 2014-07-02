@@ -8,7 +8,7 @@
 │   ├── config.py - Configuration for the web application
 │   ├── data_importer - Component for importing data
 │   │   ├── data_importer.py - Main code for importing data
-│   ├── get_save_data.py - 
+│   ├── get_save_data.py - runs the scrapers
 │   ├── rad - Database code base
 │   │   ├── db_fun.py - Functions helping with the database
 │   │   ├── migrations - Versions for the database
