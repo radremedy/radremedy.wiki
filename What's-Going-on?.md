@@ -32,7 +32,7 @@ For example `get_save_data.py` imports the database and scrapers, runs the scrap
 
 *Maybe the different components should be separated into being their own stand alone projects. What do you think?* Except maybe the database for convenience. It depends a lot on the way we decide to do data importing. Before talking about that there is something else I should mention. Remember that some code imports both data from our dropbox folder and scrapers, and pushes it to the database. How does it do this without a bunch of conditional statements to catch the different sources? It is able to do this because we have defined a [common data format](https://github.com/radremedy/radremedy/wiki/RAD-Record-Format). The scrapers return a list of objects that follow this format. The database provides a function to update from an object following this format, and the data importer also exports objects in this format. That way we pass these objects around without cleaning data all over the place.
 
-*As of now this is only deduced in the application. We need to make this formal by having these components export instances of this class. We made a [standalone module](https://github.com/radremedy/radrecord) to do this. This is [one of the issues](https://github.com/radremedy/radremedy/issues/40)*
+*As of now this is only done informally in the application. We need to make this formal by having these components export instances of this class. We made a [standalone module](https://github.com/radremedy/radrecord) to do this. This is [one of the issues](https://github.com/radremedy/radremedy/issues/40)*
 
 Now that you better understand what we are doing so far, we need to talk about what we need to do.
 
@@ -75,11 +75,23 @@ Models and RAD Record
 Another thing that can be done in the database is adding other models like `User` or `Settings`. We don't have a formal description of what we want those to be. We can deduce a lot of it from the views though. So:
 *We need a plan for the other models*.
 
+Allie started drafting a `User` model.
+
+* Username
+* Email
+* Gender Identity
+* Pronouns
+* Password (encrypted some way)
+* saved stuff (1 to many to resources table)
+
+Additionally, we should keep track of the reviews each user makes by keeping a list of ids to entries in a `reviews` table. Also `resources` need to have a list of reviews.
 
 Tests
 ==
 
 We need tests! Better to start writing them *now*! All the individual components should be tested too.
+
+Allie and Wil aren't sure what to test in a web application. Advice from someone more experienced in this domain would be great. Do we test, page loading? Requests context? Templates rendered? Application logic?
 
 Data Flow
 ==
@@ -108,10 +120,20 @@ Idea 1
 
 > This way you guys can edit(the data team), cut and slash the data. After done add it to the spreadsheet. That way my program wouldn't care that the data came from different places. Just that it all follows a common format. I really like this structure, I don't know how practical it is.
 
+Some responses:
+
+> What if we made a slight modification to prevent the "giant file syndrome"? What if it was a folder in google drive containing an unlimited number of spreadsheet files? They could be divided any way that makes sense. Plus, I know google docs has a fairly nice API for reading/writing. The folder can be shared with anyone that the team trusts.
+
+
 Idea 2
 ===
 
 > Have an admin view where data can be uploaded. So when an admin like yourself is signed in, he/she can click an upload button, select a spreadsheet complaint to our format and the database gets updated. This style is really good because we can add data little by little without having to keep it all centralized somewhere. The google drive spreadsheet is really nice, but at some point it will be too big for someone to even open it lol. With this structure the "master spreadsheet" is the database and we don't have to worry about that scaling. The bad thing is that it isn't very automated.
+
+Some responses to this one:
+
+> I don't like that relies on a specific person and I think puts too much trust in the users of the system, as opposed to automation. - Allie
+
 
 Idea 3
 
