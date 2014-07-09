@@ -136,6 +136,7 @@ Some responses to this one:
 
 
 Idea 3
+===
 
 > Have the scrapers import to the database directly, and have some code to get the spreadsheets from dropbox and update the database. I don't know if dropbox allows this. The bad thing about this scheme is that someone savvy will need to have the "dropbox uploader" in the computer and a way to connect to the server. Unless we place the dropbox folder on the server too. Then we would need an admin view to edit data uploaded by the scrapers or have the scrapers write to dropbox.
 
