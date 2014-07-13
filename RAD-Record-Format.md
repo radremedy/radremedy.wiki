@@ -48,18 +48,19 @@ The rad_record function will return an instance of RadRecord.
 >>> r4 = rad_record(None)
 >>> r4.is_valid() # False
 ```
-For now all record needs to be valid is a name. In the future
+For now all a record needs to be valid is a name. In the future
 more restrictions might arise. Before being saved to a database or
-something similar should be valid.
+something similar, a record should be valid.
 
-A record contains the following fields.
 The procedure type and category name are
-optional. They are transformed by middleware
-into relationships at the database.
+optional. They are transformed by the application
+into relationships in the database.
 
 The one field that is completely necessary is
-`name`. This might be an institutions name, or
-a doctor to name some examples.
+`name`. This might be something like a institution's name, or
+a doctor's name.
+
+If a record is `visible` it will be available to the public in raw form. This means they can export it and use it for their own purposes. Set this to `False` if the data source wants to keep it's raw data private.
 
 Underneath the hood a RadRecord is a Python named
 tuple, read it's documentation if you aren't familiar
