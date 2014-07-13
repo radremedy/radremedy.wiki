@@ -13,6 +13,7 @@
 * Source
 * Category Name
 * Procedure Type
+* Visible - Defaulted to true
 
 The RAD record format defines what a flat record should look like. It's
 an unifying format that is used through out the application.
@@ -79,5 +80,6 @@ RadRecord = namedtuple('RadRecord',
                         'description',
                         'source',
                         'category_name',
-                        'procedure_type'))
+                        'procedure_type',
+                        'visible'))
 ```
