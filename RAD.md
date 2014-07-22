@@ -1,1 +1,0 @@
-[Moved to the home page :p ](https://github.com/radremedy/radremedy/wiki)
