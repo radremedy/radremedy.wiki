@@ -1,7 +1,7 @@
-This documents outlines the things we use in this project.
+This documents outlines the languages and software tools we use in this project.
 
 ## Quick List
-* Python (Programming Language)
+* Python 2.7 (Programming Language)
 * Flask (Web Framework for Python)
 * JavaScript (Programming Language)
 * Bootstrap (Web Design Framework)
@@ -9,7 +9,7 @@ This documents outlines the things we use in this project.
 
 ## Server Side
 
-[Python](python.org/) is a programming language. We use it as our "backend" language. It controls the logic behind the scenes to make the website work.
+[Python](python.org/) is a programming language. We use it as our "backend" language. It controls the logic behind the scenes to make the website work. Make sure you are using Pyhton 2.7, as 3.0+ breaks many of the libraries we are currently using. 
 
 [Flask](http://flask.pocoo.org/) is a web framework. It allows us to make a dynamic website easily.
 
