@@ -16,16 +16,16 @@
 * Visible - Defaulted to true
 
 The RAD record format defines what a flat record should look like. It's
-an unifying format that is used through out the application.
+a unifying format that is used through out the application.
 
 This record is passed around the different components of the application
 to keep a consistent data format. Also it is a good model for other people
-in the team looking for data. It gives our data collection some backbone.
+in the team who are collecting outside data. It gives our data collection some backbone.
 
-For example a scraper is ran, it returns a list of "RadRecord"s, some
-middleware takes these records and calls a function that accepts "RadRecord"s
-and creates and saves database records from them. That way the scraper doesn't
-know about the database and the database models aren't structured around the
+For example, when a scraper is run, it returns a list of "RadRecord"s. Then, some
+middleware modules take these records and call functions that accept "RadRecord"s. Those 
+functions create and save database records from them. That way, the scraper doesn't have to know
+know about the database, and the database models aren't structured around the
 scrapers.
 
 ```
@@ -48,7 +48,8 @@ The rad_record function will return an instance of RadRecord.
 >>> r4 = rad_record(None)
 >>> r4.is_valid() # False
 ```
-For now all a record needs to be valid is a name. In the future
+For now, all a record needs to be valid is a name, which is the 
+name of the institution or practitioner that is a resource. In the future,
 more restrictions might arise. Before being saved to a database or
 something similar, a record should be valid.
 
@@ -56,15 +57,11 @@ The procedure type and category name are
 optional. They are transformed by the application
 into relationships in the database.
 
-The one field that is completely necessary is
-`name`. This might be something like a institution's name, or
-a doctor's name.
+If a record is `visible` it will be available to the public in raw form. This means they can export it and use it for their own purposes. Set this to `False` if the data source wants to keep its raw data private.
 
-If a record is `visible` it will be available to the public in raw form. This means they can export it and use it for their own purposes. Set this to `False` if the data source wants to keep it's raw data private.
-
-Underneath the hood a RadRecord is a Python named
-tuple, read it's documentation if you aren't familiar
-with it. It is a very nice and slick data structure.
+Underneath the hood, a RadRecord is a Python named
+tuple (read the documentation if you aren't familiar
+with it). 
 
 ```
 RadRecord = namedtuple('RadRecord',
