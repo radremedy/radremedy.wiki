@@ -21,9 +21,9 @@ Models
 
 Theses are still a work in progress. Up to this point, we have created base models for resources and users. 
 Other models that definitely need to be implemented: 
--Reviews
--Comments 
--User settings 
+* Reviews
+* Comments 
+* User settings 
 
 Tests
 ==
@@ -33,4 +33,11 @@ If anyone knows how to create tests for web applications, please let the team kn
 Data Flow
 ==
 
-A data flow discussion happened at the 7/8 tech hangout, which was furthered in #50. @AllieDeford is currently working implementing a solution via the Dropbox API. 
+A data flow discussion happened at the 7/8 tech hangout, which was furthered in [#50](https://github.com/radremedy/radremedy/issues/50). [AllieDeford](https://github.com/AllieDeford) is currently working implementing a solution via the Dropbox API. 
+
+Discussion and Documentation 
+==
+
+All discussion about implementation happens over in the [Github issues tracker](https://github.com/radremedy/radremedy/issues?state=open) and in bi-weekly Google+ hangouts. Please direct all discussions to those places or email the person(s) involved. 
+
+The team has decided on a documentation format for Python code which can be viewed [here](https://github.com/radremedy/radremedy/wiki/Docstring-Policy). A policy for documenting other types of code has not yet been discussed. 
