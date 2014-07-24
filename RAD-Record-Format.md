@@ -1,16 +1,17 @@
 ## Quick List
-* Name - Needed
+* Provider Name - Needed
+* Organization
 * Street
 * City
 * State
 * Country
 * Zip Code
-* Email
 * Phone
 * Fax
 * URL
+* Email
 * Description
-* Source
+* Referral Source
 * Category Name
 * Procedure Type
 * Visible - Defaulted to true
