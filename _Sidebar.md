@@ -4,5 +4,6 @@
   * [[The Stack (what we use in the project)|The-Stack-(what-we-use-in-the-project)]]
   * [[Structure of the Project|Structure-of-the-Project]]
   * [[Docstring Policy|Docstring-Policy]]
+  * [[Geocoding Framework|Geocoding]]
 * [[RAD Record Format|RAD-Record-Format]]
 * [[Bootstrapping and Scraping|Bootstrapping-and-Scraping]]
