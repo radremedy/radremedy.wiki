@@ -21,4 +21,4 @@ There are also some Scrapers. For these we use Beautifulsoup4 and Requests.
 
 On the client side we use Javascript, [jQuery](http://jquery.com/) and [Bootstrap](http://getbootstrap.com/).
 
-
+For suggesting different locations and plotting resources on maps, we use the [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/tutorial).
