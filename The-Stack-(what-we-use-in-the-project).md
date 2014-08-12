@@ -9,7 +9,7 @@ This documents outlines the languages and software tools we use in this project.
 
 ## Server Side
 
-[Python](python.org/) is a programming language. We use it as our "backend" language. It controls the logic behind the scenes to make the website work. Make sure you are using Pyhton 2.7, as 3.0+ breaks many of the libraries we are currently using. 
+[Python](python.org/) is a programming language. We use it as our "backend" language. It controls the logic behind the scenes to make the website work. Make sure you are using Python 2.7, as 3.0+ breaks many of the libraries we are currently using. 
 
 [Flask](http://flask.pocoo.org/) is a web framework. It allows us to make a dynamic website easily.
 
