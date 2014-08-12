@@ -1,5 +1,3 @@
-# Geocoding Framework
-
 This provides a summary of how geocoding functionality is used within the application to provide a more location-sensitive (and more robust) searching model for resources. As resources are created in the system, we need to ensure that their addresses are as "normalized" as possible so that they can be easily found using location-based searches. The geocoding functionality described here is intended to perform that normalization.
 
 ## External Dependencies

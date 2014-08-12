@@ -1,5 +1,3 @@
-# Getting Started
-
 To get started, first make sure you have [[Python 2.7|The-Stack-(what-we-use-in-the-project)]]
 and Git installed on your computer.
 
