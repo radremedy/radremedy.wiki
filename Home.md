@@ -8,34 +8,31 @@ This document outlines all of the parts of the RAD Remedy project. Each section 
 
 LGBTQAI groups often want to provide lists of local references for businesses and healthcare groups that are community allies. Currently, each group creates and maintains their own resource list. These lists are often cumbersome to maintain, and therefore are often out of data or poorly organized. The goal of this project is to create a central database where local organizations can add resources that they know about. Then, they can create a list of resources in their area using their own data and data provided by other people to create a constantly updating list of resources that is easy to maintain. Hopefully, this will result in more complete and up to date resources for every part of this community. 
 
-## Solution 
-In short, we want to make an application that 
+## Solution
 
-Captures data from:
-PDFs
-Webpages
-Spreadsheets
+In short, we want to make an application that:
 
-Makes it searchable, tailored to individual’s
-age
-location
-concerns
-sliding scale payment
-HIV status
-and other factors 
-
-Makes it bookmarkable for future references.
-Makes it commentable.
-Makes it watchable(notifications when other individuals comment on it).
-
-Allows local organizations to make their own list of resources based on database data.
+* Captures data from:
+	* PDFs
+	* Webpages
+	* Spreadsheets
+* Makes it searchable, tailored to an individual's
+	* Age
+	* Location
+	* Concerns
+	* Sliding scale payment
+	* HIV status
+	* And other factors 
+* Makes it bookmarkable for future references
+* Makes it commentable/reviewable
+* Makes it watchable (notifications when other individuals comment or review on it)
+* Allows local organizations to make their own list of resources based on database data
 
 ## Additional Requirements
 
 Administrators must have the ability to edit and update the data.
 
 The system should be able to update itself. The process of capturing data from webpages must be automated. Importing of new data from spreadsheets should be easy. PDF data should be extracted into spreadsheets by other software.
-
 
 # Components
 
@@ -60,5 +57,4 @@ This the part of the project that takes the aggregated data and exposes it to th
 ## RAD - Referral Aggregator Database
 
 The aggregated database. A place where all the different data should be merged at. The web interface reads from this database. Under different implementations the Data Clients can directly write to it. The data it exposes and imports into it should follow the Referral Record Format.
-
 
