@@ -1,6 +1,30 @@
 To get started, first make sure you have [[Python 2.7|The-Stack-(what-we-use-in-the-project)]]
 and Git installed on your computer.
 
+## A Note for Windows Developers
+
+If you attempt to install requirements through the simple `pip install` listed below, you may run into additional issues installing certain packages.
+
+### Installing MySQL-python
+
+The MySQL-python package may require some additional configuration initially which causes the simple installation to fail.  To work around this, grab the appropriate [MySQL-python 1.2.5 Windows binary](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python).  If you are on a 64-bit Python environment, take care to download the `MySQL-python-1.2.5.win-amd64-py2.7.exe` binary, as a 64-bit environment requires the 64-bit binary.  Otherwise, download the `MySQL-python-1.2.5.win32-py2.7.exe` binary.  Downloading and executing the wrong file for your environment will give you an error about how Python 2.7 is not installed.
+
+### Installing py-bcrypt
+
+The py-bcrypt package may also fail when you are attempting to install the requirements.  To work around this, you can grab the appropriate [py-bcrypt Win32](https://bitbucket.org/alexandrul/py-bcrypt/downloads) build that is suited to your Python environment (`py_bcrypt-0.4-cp27-none-win_amd64.whl` for 64-bit environments, `py_bcrypt-0.4-cp27-none-win32.whl` for 32-bit environments).
+
+Once that file has been downloaded, you can install it using [wheel](http://legacy.python.org/dev/peps/pep-0427/), like so:
+
+```
+# First make sure wheel is installed.
+pip install wheel
+
+# Then use wheel to install the package.
+wheel install <path to wheel file>
+```
+
+## Setup Process
+
 ```
 # Copy the project into your computer.
 # Optionally, fork your own copy of the code and work from there
@@ -9,25 +33,26 @@ cd ./radremedy/
 
 # Install the requirements for the project.
 pip install -r requirements.txt
-cd ./remedy
 
 # Create the database if you don't already have one.
 # Alternatively, you can use a sample database to get
 # started with some pre-filled data - see "Sample Database" 
 # further on for more information.
-python ./radremedy.py db upgrade
+python ./application.py db upgrade
 
 # Load some data into the database.
 # For now, only run this if you have a copy of our data folder.
-python ./bootstrap.py
+python ./application.py
 
 # If you don't, you still can get some data from the scrapers.
 # The bootstrap command will run the scrapers too after the first time, 
 # so you can run these scrapers to update data.
+cd remedy
 python ./get_save_data.py
+cd ..
 
 # Run the app.
-python ./radremedy.py runserver
+python ./application.py runserver
 
 ```
 
@@ -73,13 +98,13 @@ This makes it so that you can undo your changes to the database without
 breaking it.
 
 ```
-python ./radremedy.py db migrate
-python ./radremedy.py db upgrade
+python ./application.py db migrate
+python ./application.py db upgrade
 ```
 
 Other people running your fork will only have to run `upgrade`,
 because you already created the migration.
 
 ```
-python ./radremedy.py db upgrade
+python ./application.py db upgrade
 ```
