@@ -42,7 +42,7 @@ python ./application.py db upgrade
 
 # Load some data into the database.
 # For now, only run this if you have a copy of our data folder.
-python ./application.py
+python ./application.py bootstrap
 
 # If you don't, you still can get some data from the scrapers.
 # The bootstrap command will run the scrapers too after the first time, 
