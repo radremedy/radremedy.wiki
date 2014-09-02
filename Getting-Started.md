@@ -32,7 +32,10 @@ git clone https://github.com/radremedy/radremedy
 cd ./radremedy/
 
 # Install the requirements for the project.
-pip install -r requirements.txt
+# notice we don't install the traditional requirements.txt file
+# this is because requirements.txt has requirements needed
+# for production only
+pip install -r dev-reqs.txt
 
 # Create the database if you don't already have one.
 # Alternatively, you can use a sample database to get
