@@ -4,6 +4,7 @@
   * [[The Stack (what we use in the project)|The-Stack-(what-we-use-in-the-project)]]
   * [[Getting Started|Getting-Started]]
   * [[Structure of the Project|Structure-of-the-Project]]
+  * [[Database Schema|Database Schema]]  
   * [[Docstring Policy|Docstring-Policy]]
   * [[Geocoding Framework|Geocoding]]
 * [[RAD Record Format|RAD-Record-Format]]
