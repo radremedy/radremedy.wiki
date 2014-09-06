@@ -138,7 +138,32 @@ container_commands:
 
 These files are written in YAML(though I think Amazon added JSON support recently). The `container_commands` namespace contains commands that will be executed when we deploy our app. The `leader_only` parameter tells Amazon that only the leader should execute this command. When our app is popular enough multiple instances of it will be created by Amazon. Operations like database bootstrapping should be executed only by the leader so that we don't have multiple instances repeating work. Notice the names of the commands. They are this way because the name determines the order in which they are executed and not their position in the file.
 
+```
+(rad)~/Programming/open/radremedy (master) wil
+>>> eb start
+The current branch "master" is not associated with an Elastic Beanstalk environment. Call "eb branch" to set up a new environment for this branch. 
+Proceeding with default settings.
+Starting application "radremedy".
+Would you like to deploy the latest Git commit to your environment? [y/n]: y
 
+Waiting for environment "radremedy-env" to launch.
+2014-09-06 08:32:57	INFO	createEnvironment is starting.
+2014-09-06 08:33:04	INFO	Using elasticbeanstalk-us-east-1-760183356722 as Amazon S3 storage bucket for environment data.
+2014-09-06 08:33:21	INFO	Created load balancer named: awseb-e-4-AWSEBLoa-10HC0IC9C5U7L
+2014-09-06 08:33:40	INFO	Created security group named: awseb-e-4una56gsrc-stack-AWSEBSecurityGroup-1EAN0X2CT2L9S
+2014-09-06 08:33:45	INFO	Created Auto Scaling launch configuration named: awseb-e-4una56gsrc-stack-AWSEBAutoScalingLaunchConfiguration-11ZMQWBXYZ57R
+2014-09-06 08:33:48	INFO	Created RDS database security group named: awseb-e-4una56gsrc-stack-awsebrdsdbsecuritygroup-1gh580z0bqb5m
+2014-09-06 08:33:51	INFO	Creating RDS database named: aa14a8y18i4jj1r. This may take a few minutes.
+2014-09-06 08:42:32	INFO	Created RDS database named: aa14a8y18i4jj1r
+2014-09-06 08:43:54	INFO	Waiting for EC2 instances to launch. This may take a few minutes.
+2014-09-06 08:43:54	INFO	Created Auto Scaling group named: awseb-e-4una56gsrc-stack-AWSEBAutoScalingGroup-1MN7EMNXKDUGG
+2014-09-06 08:43:57	INFO	Created Auto Scaling group policy named: arn:aws:autoscaling:us-east-1:760183356722:scalingPolicy:b5b4296b-a364-4942-945a-c89cae96f241:autoScalingGroupName/awseb-e-4una56gsrc-stack-AWSEBAutoScalingGroup-1MN7EMNXKDUGG:policyName/awseb-e-4una56gsrc-stack-AWSEBAutoScalingScaleDownPolicy-116DYP18GY5S5
+2014-09-06 08:43:57	INFO	Created Auto Scaling group policy named: arn:aws:autoscaling:us-east-1:760183356722:scalingPolicy:8f7d86ce-3d16-4848-8ca3-0beccae4f31e:autoScalingGroupName/awseb-e-4una56gsrc-stack-AWSEBAutoScalingGroup-1MN7EMNXKDUGG:policyName/awseb-e-4una56gsrc-stack-AWSEBAutoScalingScaleUpPolicy-JRCNHASLGBUI
+2014-09-06 08:44:00	INFO	Created CloudWatch alarm named: awseb-e-4una56gsrc-stack-AWSEBCloudwatchAlarmHigh-1J7OFH1RSKNSG
+2014-09-06 08:44:01	INFO	Created CloudWatch alarm named: awseb-e-4una56gsrc-stack-AWSEBCloudwatchAlarmLow-12EF80EDSZ3BT
+2014-09-06 08:46:16	INFO	Command execution completed. Summary: [Successful: 0, Failed: 1].
+2014-09-06 08:47:26	ERROR	Create environment operation is complete, but with errors. For more information, see troubleshooting documentation.
+```
 
  
 
