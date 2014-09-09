@@ -1,0 +1,80 @@
+This gives an overview of the overall database schema used for the database.
+
+## Resource
+
+This is the main table in which all of the providers/resources are stored.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+name              |Unicode(250)   |N    |
+organization      |Unicode(500)   |Y    |
+description       |UnicodeText    |Y    |
+visible           |Boolean        |N    |Default to True
+address           |Unicode(500)   |Y    |
+latitude          |Float          |Y    |
+longitude         |Float          |Y    |
+email             |Unicode(250)   |Y    |
+phone             |Unicode(50)    |Y    |
+fax               |Unicode(50)    |Y    |
+url               |Unicode(500)   |Y    |
+source            |UnicodeText    |Y    |
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+last_updated      |DateTime       |N    |Default to datetime.datetime.utcnow
+categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
+category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories on save; used for text searching
+
+## Category
+
+This stores all available categories for resources. A resource can belong to any number of categories.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+name              |Unicode(50)    |N    |Unique
+description       |UnicodeText    |Y    |
+visible           |Boolean        |N    |Default to True
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+resources         |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
+
+## ResourceCategory
+
+This stores the many-to-many relationships between resources and categories.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+resource_id       |Integer        |N    |PK, FK to Resources table
+category_id       |Integer        |N    |PK, FK to Categories table
+
+## User
+
+This stores user accounts.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+username          |Unicode(50)    |N    |Unique
+password          |Unicode(128)   |N    |
+email             |Unicode(250)   |N    |
+admin             |Boolean        |N    |Default to False
+active            |Boolean        |N    |Default to True
+default_location  |Unicode(500)   |Y    |
+default_latitude  |Float          |Y    |
+default_longitude |Float          |Y    |
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+
+## Review
+
+This stores reviews that individuals have made for resources.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+text              |UnicodeText    |N    |
+rating            |Integer        |Y    |Scaled from 1-5, nullable indicates a comment
+visible           |Boolean        |N    |Default to True
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+resource_id       |Integer        |N    |FK to Resources table
+resource          |*Relationship* |N    |Backref as "reviews", dynamic
+user_id           |Integer        |N    |FK to Users table
+user              |*Relationship* |N    |Backref as "reviews", dynamic
