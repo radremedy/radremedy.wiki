@@ -14,8 +14,8 @@
 # Storing
 
 1. List of "Saved Stuff"
-2. Who marks reviews as "Helpful" or "Not"
-3. What resources users endorsed
+2. Who marks reviews as "Helpful" or "Not" 
+3. What resources users endorsed(Allow tags for patient population)
 4. User reviews
 5. Email
 6. Username
