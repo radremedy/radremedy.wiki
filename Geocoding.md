@@ -34,21 +34,19 @@ The server-side geocoding functionality is encapsulated within a single `Geocode
 
 Note that it does not commit these changes to the database, as this is intended to be used as part of the normalization process as a precursor to actually saving the resource.
 
+The administrative interface provides functionality for bulk-geocoding resources that have an `address` specified but no corresponding `latitude`/`longitude` values.  It invokes this geocoder and commits the changes to the database.
+
 ### Resource Changes
 
 To accommodate this system, the main resource record was extended with the following fields:
 
-- *fulladdress* - The full formatted address of the resource ("123 Main Street, Anywhere, State, 10000"). This will be a `UnicodeText` column.
+- *address* - The full formatted address of the resource ("123 Main Street, Anywhere, State, 10000"). This will be a `UnicodeText` column.
 - *latitude* - The latitude of the resource. This is a `Float` column.
 - *longitude* - The longitude of the resource. This is a `Float` column.
 
-When we perform other imports into the system from data scrapers, user input, and the like, these three properties will need to be updated through an invocation of the geocoding utility. We can also be a little smarter about this and only invoke the utility when a relevant piece of information (street, city, state, country, or zipcode) changes.
+When we perform other imports into the system from data scrapers, user input, and the like, these three properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
 
 ## Future Areas of Development
-
-### Normalizing Address Information
-
-It is likely that a good deal of the resource information we accept will be incomplete in one way or another. With that in mind, we can use the geocoding library to update fields that may be missing initially (such as the zip code). We could also perform normalization to ensure that the state and country names are standardized, for example. Updating pre-existing information might be a little more tricky because we'd have to be smart about knowing when to update a field from the geocoded record when there's already a value there.
 
 ### Tracking User Locations
 
