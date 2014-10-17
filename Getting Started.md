@@ -15,7 +15,7 @@ The py-bcrypt package may also fail when you are attempting to install the requi
 
 Once that file has been downloaded, you can install it using [wheel](http://legacy.python.org/dev/peps/pep-0427/), like so:
 
-```
+```sh
 # First make sure wheel is installed.
 pip install wheel
 
@@ -25,7 +25,7 @@ wheel install <path to wheel file>
 
 ## Setup Process
 
-```
+```sh
 # Copy the project into your computer.
 # Optionally, fork your own copy of the code and work from there
 git clone https://github.com/radremedy/radremedy
@@ -79,7 +79,7 @@ during a bootstrapping phase, which only has to be run once.
 
 On my computer, I set the variable like this:
 
-```
+```sh
 echo export RAD_DATA_BASE="/home/wil/Data/Trans" >> ~/.bashrc
 ```
 
@@ -98,7 +98,7 @@ When you are done making changes, run the database migration.
 This makes it so that you can undo your changes to the database without
 breaking it.
 
-```
+```sh
 python ./application.py db migrate
 python ./application.py db upgrade
 ```
@@ -106,6 +106,6 @@ python ./application.py db upgrade
 Other people running your fork will only have to run `upgrade`,
 because you already created the migration.
 
-```
+```sh
 python ./application.py db upgrade
 ```
