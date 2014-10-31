@@ -99,7 +99,7 @@ This makes it so that you can undo your changes to the database without
 breaking it.
 
 ```sh
-python ./application.py db migrate
+python ./application.py db migrate -m "Adding a new database column."
 python ./application.py db upgrade
 ```
 
