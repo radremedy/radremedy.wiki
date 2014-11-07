@@ -71,10 +71,21 @@ Column Name       |Type           |Null?|Other Notes
 ------------------|---------------|:---:|-----------
 id                |Integer        |N    |PK, identity
 text              |UnicodeText    |N    |
-rating            |Integer        |Y    |Scaled from 1-5, nullable indicates a comment
+rating            |Integer        |Y    |Scaled from 1-5
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 resource_id       |Integer        |N    |FK to Resources table
 resource          |*Relationship* |N    |Backref as "reviews", dynamic
 user_id           |Integer        |N    |FK to Users table
 user              |*Relationship* |N    |Backref as "reviews", dynamic
+is\_old\_review   |Boolean        |N    |Default to False
+new\_review\_id   |Integer        |Y    |
+old\_reviews      |*Relationship* |N    |Backref as "new_review", dynamic, passively-deleted
+
+When a user leaves a review on a resource and they have already reviewed it, 
+the newest review is the one that is used. To this end, `is_old_review` on 
+any other reviews is set to true and the `new_review_id` values 
+are pointed to this new review.
+
+Similarly, when a user's review is deleted, these values are again updated
+to point to the newest visible review left by that user, if there is one.
