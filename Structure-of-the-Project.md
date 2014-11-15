@@ -1,33 +1,49 @@
 ```
-├── CONTRIBUTING.md - Info on helping with the project
-├── LICENSE - MIT
-├── README.md - Get started with the project
-├── remedy - Source code
-│   ├── api_manager.py - Restful API code
-│   ├── bootstrap.py - Upload some initial data
+├── /.ebextensions/ - Amazon EBS configuration information
+├── /remedy/ - Main application code
+│   ├── /auth/ - User authentication, authorization, and password management
+│   ├── /data_importer/ - CSV importer utilities
+│   ├── /imports/ - Temporary folder for storing user-uploaded CSVs
+│   ├── /rad/ - Database interactions and other utilities
+│   │   ├── /migrations/ - Database migrations
+│   │   ├── db_fun.py - Utilities for importing resources and categories
+│   │   ├── forms.py - Forms used in the application
+│   │   ├── geocoder.py - Server-side geocoding functionality
+│   │   ├── models.py - Database models
+│   │   ├── rad.db - SQLite database used in development environments
+│   │   ├── resourceservice.py - Utilities for working with resources
+│   │   ├── reviewservice.py - Utilities for working with reviews
+│   │   └── searchutils.py - Utilities for searching
+│   ├── /scrapers/ - Scraper code
+│   │   ├── parse_helpers.py - Utilities for use in scrapers
+│   │   └── scraper.py - Base class for all scrapers
+│   ├── /static/ - Publicly-accessible static content 
+│   │   ├── /css/ - Stylesheets
+│   │   ├── /fonts/ - Fonts
+│   │   ├── /img/ - Images
+│   │   └── /js/ - Client side code
+│   ├── /templates/ - Views for the website
+│   │   ├── /admin/ - Admin-specific templates
+│   │   ├── /email/ - Email templates (both HTML and plain-text)
+│   │   │   └── email-layout.html - Base template used for all HTML-formatted emails
+│   │   └── base.html - Base template used for all views
+│   ├── admin.py - Controller for administrative views
+│   ├── bootstrap.py - Bootstraps the database with CSV information and scraped data
 │   ├── config.py - Configuration for the web application
-│   ├── data_importer - Component for importing data
-│   │   ├── data_importer.py - Main code for importing data
-│   ├── get_save_data.py - runs the scrapers
-│   ├── rad - Database code base
-│   │   ├── db_fun.py - Functions helping with the database
-│   │   ├── migrations - Versions for the database
-│   │   ├── models.py - The structure of the database
-│   │   └── rad.db - SQLite database (will be replaced with PostgreSQL)
-│   ├── radremedy.py - Main entry point to running the web app
-│   ├── scrapers - Scraper code
-│   │   ├── howardbrown.py - Scrapes howardbrown
-│   │   ├── parse_helpers.py - Things to help scrapers
-│   │   ├── scraper.py - Class that a scraper should subclass
-│   ├── search.py - Will control the searching logic
-│   ├── static - Static assets
-│   │   ├── css - Styles
-│   │   │   └── remedy.css - Main look for the website
-│   │   ├── fonts - Fonts
-│   │   ├── img - Images
-│   │   ├── js - Client side code
-│   │   └── mockups - The way the website should look like
-│   └── templates - Views for the website
-├── requirements.txt - Dependencies for the project
-└── scripts - Other stuff from the hackathon (will be moved around)
+│   ├── email_utils.py - Utilities for sending email
+│   ├── get_save_data.py - Runs all available scrapers
+│   ├── pagination.py - Class for setting up pagination
+│   ├── radremedy.py - Configures and starts the web application
+│   └── remedyblueprint.py - Controller for all general-purpose views
+├── /scripts/ - Utility scripts for importing data
+├── application.py - Main entry point for the application
+├── dev-reqs.txt - List of development dependencies
+└── requirements.txt - List of production dependencies
 ```
+
+All functionality in the application flows through `application.py`, which recognizes the following arguments:
+
+- `runserver` - Starts the application through `radremedy.py`
+- `db` - Performs database migrations using Alembic (which requires an additional argument such as `migrate`, `upgrade`, or `init`)
+- `scrape` - Runs all scrapers through `get_save_data.py`
+- `bootstrap` - Imports available CSV information and scraped data through `bootstrap.py`
