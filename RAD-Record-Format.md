@@ -21,7 +21,7 @@ including how they are named behind-the-scenes. When importing data
 from flat files (such as CSVs), the column names used should
 correspond with the field names below.
 
-* Provider Name - `name` *[required]*
+* Provider Name (e.g. Janet Jackson) - `name` *[required]*
 * Organization - `organization`
 * Description - `description`
 * Address, which can take one of two forms:
