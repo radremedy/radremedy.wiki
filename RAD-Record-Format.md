@@ -41,6 +41,8 @@ correspond with the field names below.
     * A list of different category names - `category_names`
 * Procedure Type - `procedure_type`
 * Referral Source - `source`
+* Office Hours - `hours`
+* [NPI (National Provider Identifier)](https://en.wikipedia.org/wiki/National_Provider_Identifier) - `npi`
 * Visible - `visible` *[Defaulted to true]*
 
 ### Referral Sources
