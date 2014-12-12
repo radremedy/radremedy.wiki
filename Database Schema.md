@@ -1,4 +1,4 @@
-This gives an overview of the overall database schema used for the database.
+This gives an overview of the overall schema used for the database.
 
 ## Resource
 
@@ -18,7 +18,9 @@ email             |Unicode(250)   |Y    |
 phone             |Unicode(50)    |Y    |
 fax               |Unicode(50)    |Y    |
 url               |Unicode(500)   |Y    |
+hours             |UnicodeText    |Y    |
 source            |UnicodeText    |Y    |
+npi               |Unicode(10)    |Y    |
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 last_updated      |DateTime       |N    |Default to datetime.datetime.utcnow
 categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
@@ -62,6 +64,10 @@ default_location  |Unicode(500)   |Y    |
 default_latitude  |Float          |Y    |
 default_longitude |Float          |Y    |
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+display_name      |Unicode(100)   |N    |
+email_activated   |Boolean        |N    |Default to True on server, False on model
+reset_pass_date   |DateTime       |Y    |
+email_code        |Unicode(36)    |Y    |
 
 ## Review
 
