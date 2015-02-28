@@ -1,5 +1,4 @@
 ```
-├── /.ebextensions/ - Amazon EBS configuration information
 ├── /remedy/ - Main application code
 │   ├── /admin_views/ - Administrator views
 │   ├── /auth/ - User authentication, authorization, and password management

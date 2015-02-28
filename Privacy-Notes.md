@@ -6,10 +6,9 @@
 4.	Google Analytics
 5.	Google website optimizer
 6.	Selling merchandise on the website (via Paypal, Google Wallet and Stripe)
-7.	Amazon Web Services Hosting
-8.	Social Widgets (ie. Facebook Like/Share, Suggests to Friends)
-9.	Survey Planet
-10.	 Mail Chimp
+7.	Social Widgets (ie. Facebook Like/Share, Suggests to Friends)
+8.	Survey Planet
+9.	Mail Chimp
 
 
 # Storing
