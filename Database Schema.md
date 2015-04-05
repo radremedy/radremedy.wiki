@@ -33,8 +33,9 @@ This stores all available categories for resources. A resource can belong to any
 Column Name       |Type           |Null?|Other Notes
 ------------------|---------------|:---:|-----------
 id                |Integer        |N    |PK, identity
-name              |Unicode(50)    |N    |Unique
+name              |Unicode(50)    |N    |Unique, included in Resource.category_text generation
 description       |UnicodeText    |Y    |
+keywords          |UnicodeText    |Y    |Included in Resource.category_text generation
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 resources         |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
