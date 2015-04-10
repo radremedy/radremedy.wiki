@@ -19,9 +19,11 @@
 │   │   └── scraper.py - Base class for all scrapers
 │   ├── /static/ - Publicly-accessible static content 
 │   │   ├── /css/ - Stylesheets
+│   │   │ 	└── remedy.less - LESS for client-side styling, minified to remedy.css
 │   │   ├── /fonts/ - Fonts
 │   │   ├── /img/ - Images
-│   │   └── /js/ - Client side code
+│   │   └── /js/ - Client side JavaScript
+│   │   		└── remedy.js - Common utilities library, minified to remedy.min.js
 │   ├── /templates/ - Views for the website
 │   │   ├── /admin/ - Admin-specific templates
 │   │   ├── /email/ - Email templates (both HTML and plain-text)
