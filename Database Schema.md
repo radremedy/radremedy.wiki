@@ -14,6 +14,7 @@ visible           |Boolean        |N    |Default to True
 address           |Unicode(500)   |Y    |
 latitude          |Float          |Y    |
 longitude         |Float          |Y    |
+location          |Unicode(500)   |Y    |A short summary of the location for search results
 email             |Unicode(250)   |Y    |
 phone             |Unicode(50)    |Y    |
 fax               |Unicode(50)    |Y    |

@@ -17,7 +17,7 @@ As we roll this out to production, we will need to define certain API key inform
 Whenever possible, we will rely on the client-side JavaScript API to perform geocoding, as the API restrictions for doing so are somewhat looser. For example, we will use the JavaScript API for:
 
 * Geocoding searching locations (to perform proximity-based searches such "within 50 miles of *x*") to find their latitude and longitude (which is what is actually used by the server)
-* Normalizing location information for resources (formatted address, latitude, longitude) as individual resources are created and edited through the website
+* Normalizing location information for resources (formatted address, latitude, longitude, location) as individual resources are created and edited through the website
 * Displaying resources on a map
 
 ## Server-side Geocoding
@@ -30,21 +30,22 @@ The server-side geocoding functionality is encapsulated within a single `Geocode
 
 1. Uses the resource's various fields such as street, city, and postal code to construct an address
 2. Queries the external API to geocode that address
-3. Updates the full formatted address, latitude, and longitude on the resource based on the geocoding result
+3. Updates the full formatted address, latitude, longitude, and short location summary on the resource based on the geocoding result
 
 Note that it does not commit these changes to the database, as this is intended to be used as part of the normalization process as a precursor to actually saving the resource.
 
-The administrative interface provides functionality for bulk-geocoding resources that have an `address` specified but no corresponding `latitude`/`longitude` values.  It invokes this geocoder and commits the changes to the database.
+The administrative interface provides functionality for bulk-geocoding resources that have an `address` specified but no corresponding `latitude`/`longitude`/`location` values.  It invokes this geocoder and commits the changes to the database.
 
 ### Resource Changes
 
 To accommodate this system, the main resource record was extended with the following fields:
 
-- *address* - The full formatted address of the resource ("123 Main Street, Anywhere, State, 10000"). This will be a `UnicodeText` column.
+- *address* - The full formatted address of the resource ("123 Main Street, Anywhere, State, 10000"). This is a `Unicode(500)` column.
 - *latitude* - The latitude of the resource. This is a `Float` column.
 - *longitude* - The longitude of the resource. This is a `Float` column.
+- *location* - The short location of the resource ("Anywhere, ST"). This is a `Unicode(500)` column.
 
-When we perform other imports into the system from data scrapers, user input, and the like, these three properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
+When we perform other imports into the system from data scrapers, user input, and the like, these four properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
 
 ## Future Areas of Development
 
