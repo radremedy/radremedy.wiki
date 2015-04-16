@@ -28,6 +28,8 @@ Our configuration files attempt to read from OS environment variables. The WSGI 
 - RAD_DB_USERNAME: 'radremedy'
 - RAD_DB_PASSWORD: '*database password*'
 - RAD_DB_NAME: 'raddb'
+- RAD_MAPS_SERVER_KEY: '*server-side API key*'
+- RAD_MAPS_CLIENT_KEY: '*client-side API key*'
 
 When performing database migrations, the `RAD_PRODUCTION`, `RAD_DB_HOSTNAME`, `RAD_DB_USERNAME`, `RAD_DB_PASSWORD`, and `RAD_DB_NAME` environment variables are used in your own session to ensure that the proper database is upgraded. Because of that, these variables will need to be set and exported in the radremedy user's `$HOME/.bash_profile`.
 

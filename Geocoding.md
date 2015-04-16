@@ -10,7 +10,7 @@ To handle server-side geocoding, we will be depending on the [geopy](https://git
 
 ## Relevant Configuration Items
 
-As we roll this out to production, we will need to define certain API key information. The Flask configuration will be extended with an additional `MAPS_API_KEY` configuration item, which will define the secret key used to authenticate against the API.
+When provided, the `MAPS_CLIENT_KEY` configuration item is used with outbound client-side map requests. Similarly, when provided, the `MAPS_SERVER_KEY` item is used with outbound server-side geocoding requests.
 
 ## Client-side Geocoding
 
