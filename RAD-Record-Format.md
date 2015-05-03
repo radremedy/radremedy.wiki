@@ -43,6 +43,7 @@ correspond with the field names below.
 * Referral Source - `source`
 * Office Hours - `hours`
 * [NPI (National Provider Identifier)](https://en.wikipedia.org/wiki/National_Provider_Identifier) - `npi`
+* Administrative notes (not user-facing) - `notes`
 * Visible - `visible` *[Defaulted to true]*
 
 ### Referral Sources
