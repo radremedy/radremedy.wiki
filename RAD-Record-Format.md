@@ -44,6 +44,7 @@ correspond with the field names below.
 * Office Hours - `hours`
 * [NPI (National Provider Identifier)](https://en.wikipedia.org/wiki/National_Provider_Identifier) - `npi`
 * Administrative notes (not user-facing) - `notes`
+* Date verified (in `YYYY-MM-DD` format, not user-facing) - `date_verified`
 * Visible - `visible` *[Defaulted to true]*
 
 ### Referral Sources
@@ -116,7 +117,7 @@ The `radrecord` format is defined in a separate
 
 You can install this format through the use of `pip`:
 ```sh
-pip install git+https://git@github.com/radremedy/radrecord@v1.0.0
+pip install git+https://git@github.com/radremedy/radrecord@v1.3.0
 ```
 
 Note that the installation references a specific radrecord version.
@@ -143,9 +144,10 @@ The `rad_record` function will return an instance of `RadRecord`.
 >>> r4.is_valid() # False
 ```
 
-For now, all a record needs to be valid is a name, which is the 
-name of the institution or practitioner that is a resource. In the future,
-more restrictions might arise. 
+To be valid, all records need to have a name, which is the 
+name of the institution or practitioner that is a resource.
+In addition, if the `date_verified` value is provided, it
+must successfully parse into a date using a `YYYY-MM-DD` format.
 
 Before being saved to a database or something similar, a record should be valid.
 
