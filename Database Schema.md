@@ -80,6 +80,9 @@ Column Name       |Type           |Null?|Other Notes
 id                |Integer        |N    |PK, identity
 text              |UnicodeText    |N    |
 rating            |Integer        |Y    |Scaled from 1-5
+intake_rating     |Integer        |Y    |Scaled from 1-5
+staff_rating      |Integer        |Y    |Scaled from 1-5
+composite_rating  |Float          |Y    |Average of non-null ratings; calculated on save
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 resource_id       |Integer        |N    |FK to Resources table
