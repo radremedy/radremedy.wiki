@@ -24,6 +24,7 @@ source            |UnicodeText    |Y    |
 npi               |Unicode(10)    |Y    |
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 last_updated      |DateTime       |N    |Default to datetime.datetime.utcnow
+date_verified     |Date           |Y    |
 categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
 category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories on save; used for text searching
 
