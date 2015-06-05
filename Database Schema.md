@@ -72,6 +72,25 @@ email_activated   |Boolean        |N    |Default to True on server, False on mod
 reset_pass_date   |DateTime       |Y    |
 email_code        |Unicode(36)    |Y    |
 
+## LoginHistory
+
+This stores attempted and successful logins.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+login_date        |DateTime       |N    |Default to datetime.datetime.utcnow
+ip                |Unicode(45)    |N    |
+username          |Unicode(50)    |N    |
+successful        |Boolean        |N    |
+failure_reason    |Unicode(20)    |Y    |
+
+The `failure_reason` is a string value, which, when provided, will be one of the following:
+- No User
+- Bad Password
+- Deactivated
+- Not Confirmed
+
 ## Review
 
 This stores reviews that individuals have made for resources.
