@@ -1,5 +1,4 @@
 * [[Home|Home]]
-* [[What's Going On?|What's-Going-On]]
 * [[Contributing|Contributing]]
   * [[The Stack (what we use in the project)|The-Stack-(what-we-use-in-the-project)]]
   * [[Getting Started|Getting-Started]]
