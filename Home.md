@@ -1,60 +1,39 @@
-*If you edit the wiki let the team know. That way we can all stay up to date.*
-
-# RAD
-
-This document outlines all of the parts of the RAD Remedy project. Each section of the project does or will have its own page, so feel free to browse and learn more about the project! 
-
 ## The Problem
 
-LGBTQAI groups often want to provide lists of local references for businesses and healthcare groups that are community allies. Currently, each group creates and maintains their own resource list. These lists are often cumbersome to maintain, and therefore are often out of data or poorly organized. The goal of this project is to create a central database where local organizations can add resources that they know about. Then, they can create a list of resources in their area using their own data and data provided by other people to create a constantly updating list of resources that is easy to maintain. Hopefully, this will result in more complete and up to date resources for every part of this community. 
+LGBTQAI groups often want to provide lists of local references for businesses and healthcare organizations that are community allies. Currently, each group creates and maintains their own resource list. These lists are often cumbersome to maintain, and therefore are often out of date or poorly organized. Moreover, these groups often provide a simple list of references, without any evaluations as to how well these resources meet the needs of trans and queer individuals. Even if such evaluations are provided, it can put these community groups in an awkward spot, particularly when the evaluations are negative in tone.
 
-## Solution
+The goal of this project is to create a central database where local organizations can add resources that they know about. Then, they can create a list of resources in their area using their own data and data provided by other people to create a constantly updating list of resources that is easy to maintain. Hopefully, this will result in more complete and up to date resources for every part of this community.
+
+## The Solution
 
 In short, we want to make an application that:
 
-* Captures data from:
-	* PDFs
-	* Webpages
-	* Spreadsheets
+* Uses curated (and easily-importable) resource lists sourced from community organizations, individuals, and resources themselves
 * Makes it searchable, tailored to an individual's
-	* Age
 	* Location
 	* Concerns
-	* Sliding scale payment
-	* HIV status
+	* Insurance (including if a resource allows for sliding-scale payment)
 	* And other factors 
-* Makes it bookmarkable for future references
-* Makes it commentable/reviewable
+* Makes it bookmarkable for future reference
+* Makes it reviewable
 * Makes it watchable (notifications when other individuals comment or review on it)
-* Allows local organizations to make their own list of resources based on database data
-
-## Additional Requirements
 
 Administrators must have the ability to edit and update the data.
 
-The system should be able to update itself. The process of capturing data from webpages must be automated. Importing of new data from spreadsheets should be easy. PDF data should be extracted into spreadsheets by other software.
-
 # Components
 
-It makes sense to break the project into logical components. Parts of the system that under almost all different implementations must or should exists.
+There are several different components that comprise the overall functioning of RAD.
 
 ## RAD Record Format - Specification used by all components
 
-The RAD Record Format is a set of data fields with their types that outline the data we deal with. It should be used to transfer data between different components so that each module knows what data format to expect.
+The RAD Record format is a set of data fields that outline the resource data we deal with. This format is used to transfer data between different components so that each module knows what data format to expect.
 
-## Data Clients - Automatic collection of data
-
-The Data Clients are programs that automate the absorption of data, such as the scrapers. We can completely automate when and how a scraper runs and update the data we show to our users from them. The data they export should follow the RAD Record Format.
+This data format is tracked in a [separate repository](https://github.com/radremedy/radrecord), and the specific details of the format are described on the [[RAD Record Format wiki page|RAD-Record-Format]].
 
 ## External Data - CSVs and other data
 
-People in the project will be collecting data. Often these will be csv/spreadsheet, JSON, or SQL files. These propose an interesting problem because their collection and import cannot be completely automated. We can have a Data Client for them though, we just have to be careful. The data structure should follow the RAD Record Format.
+RAD team members will be collecting data, often in the form of CSV files, spreadsheets, or PDFs. Team members will take this data, curate it, and assemble it into a CSV file structured according to the RAD Record format. Once a CSV file has been properly assembled, an administrator can upload this information into the main database and make any final adjustments as needed.
 
 ## RAD Remedy - Web interface
 
-This the part of the project that takes the aggregated data and exposes it to the user. It is the end product. All other components exists to ease its functionality. The data it exposes should follow the RAD Record Format.
-
-## RAD - Referral Aggregator Database
-
-The aggregated database. A place where all the different data should be merged at. The web interface reads from this database. Under different implementations the Data Clients can directly write to it. The data it exposes and imports into it should follow the Referral Record Format.
-
+This is the user-facing portion of the project. This project accepts data in the RAD Record format and extends it with supplementary information such as user accounts, categories, reviews, and geocoded location data.
