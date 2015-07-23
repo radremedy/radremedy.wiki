@@ -8,7 +8,7 @@ Our documentation guidelines for Python code can be viewed at the [[Docstring Po
 
 ## Overall Status
 
-As of June 2015, We have gone live with the beta version of RAD Remedy and completed the 0.1 release. From this point, we are focusing on further building out the site with:
+As of June 2015, we have gone live with the beta version of RAD Remedy and completed the 0.1 release. From this point, we are focusing on further building out the site with:
 
 - More information about providers (such as insurance information, populations served, and the like)
 - Expanding the range of available searching options for providers
