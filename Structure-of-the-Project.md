@@ -49,4 +49,3 @@ All functionality in the application flows through `application.py`, which recog
 - `runserver` - Starts the application through `radremedy.py`
 - `db` - Performs database migrations using Alembic (which requires an additional argument such as `migrate`, `upgrade`, or `init`)
 - `scrape` - Runs all scrapers through `get_save_data.py`
-- `bootstrap` - Imports available CSV information and scraped data through `bootstrap.py`
