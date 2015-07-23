@@ -18,7 +18,7 @@ The files for the application are available in `/home/radremedy/webapps/radprod`
 Our configuration files attempt to read from OS environment variables. The WSGI process runs as a separate user, and therefore environment variables set for the standard `radremedy` user will not be respected. Consequently, the following environment variables are set in the `wsgi.py` script:
 
 - RAD_PRODUCTION: '1'
-- RAD_BASE_URL: 'http://radremedy.webfactional.com' (*Note: will be changed to `https://radremedy.org` once we go live*)
+- RAD_BASE_URL: 'https://radremedy.org'
 - RAD_SECRET_KEY: '*secret key*'
 - RAD_EMAIL_ADDRESS: 'radremedy@gmail.com'
 - RAD_EMAIL_SERVER: 'smtp.gmail.com:587'
@@ -163,5 +163,4 @@ Finally, to ensure that Gmail recognized our IP address for sending email, I had
 
 - Configuring the application to run within [a virtual environment](http://theneum.com/blog/webfaction-virtualenv-how-to/)
 - Putting up a "Server Maintenance" page when performing upgrades
-- Configuring HTTPS (which will require getting a certificate and a fixed IP)
 - Getting a backup scheme in place
