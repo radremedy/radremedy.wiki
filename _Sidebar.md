@@ -8,4 +8,3 @@
   * [[Docstring Policy|Docstring-Policy]]
   * [[Geocoding Framework|Geocoding]]
 * [[RAD Record Format|RAD-Record-Format]]
-* [[Bootstrapping and Scraping|Bootstrapping-and-Scraping]]
