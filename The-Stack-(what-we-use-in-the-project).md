@@ -15,8 +15,6 @@ This documents outlines the languages and software tools we use in this project.
 
 For the database we use [Flask SQLAlchemy](https://pythonhosted.org/Flask-SQLAlchemy/) and [Flask Migrate](http://flask-migrate.readthedocs.org/en/latest/). These are extensions to Flask that facilitate working with databases. SQLAlchemy lets us create Python objects from data in the database and Migrate lets us easily switch to different database version. 
 
-There are also some Scrapers. For these we use Beautifulsoup4 and Requests.
-
 ## Client Side
 
 On the client side we use Javascript, [jQuery](http://jquery.com/) and [Bootstrap](http://getbootstrap.com/).

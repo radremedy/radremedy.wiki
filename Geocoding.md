@@ -24,7 +24,7 @@ Whenever possible, we will rely on the client-side JavaScript API to perform geo
 
 ### Geocoding Utility
 
-There will be instances in which we will not be able to rely on the client-side JavaScript API. More specifically, this is the case when we are doing a bulk import of data (such as through the scrapers) without any client-side interaction.
+There will be instances in which we will not be able to rely on the client-side JavaScript API. More specifically, this is the case when we are doing a bulk import of data (such as through the CSV import process) without any client-side interaction.
 
 The server-side geocoding functionality is encapsulated within a single `Geocoder` class, which is located in the `rad` folder. It is initialized with the appropriate Google Maps API key to use. This class provides a `geocode` method which accepts a resource and does the following:
 
@@ -45,7 +45,7 @@ To accommodate this system, the main resource record was extended with the follo
 - *longitude* - The longitude of the resource. This is a `Float` column.
 - *location* - The short location of the resource ("Anywhere, ST"). This is a `Unicode(500)` column.
 
-When we perform other imports into the system from data scrapers, user input, and the like, these four properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
+When we perform other imports into the system from CSV imports and the like, these four properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
 
 ## Future Areas of Development
 

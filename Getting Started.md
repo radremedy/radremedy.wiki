@@ -37,14 +37,11 @@ cd ./radremedy/
 # for production only
 pip install -r dev-reqs.txt
 
-# Create the database if you don't already have one.
+# Create a blank database if you don't already have one.
 # Alternatively, you can use a sample database to get
 # started with some pre-filled data - see "Sample Database" 
 # further on for more information.
 python ./application.py db upgrade
-
-# If you don't, you still can get some data from the scrapers.
-python ./application.py scrape
 
 # Run the app.
 python ./application.py runserver
@@ -71,7 +68,7 @@ in the [[Deploying the App wiki page|Deploying-the-App#environment-variables]].
 
 ## Sample Database
 
-Alternatively, if you want to use a blank database to get started,
+If you want to use a database with some sample data to get started,
 see the [rad-dev-db repository](https://github.com/radremedy/rad-dev-db),
 which provides a database with sample/dummy data.
 

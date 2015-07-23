@@ -15,9 +15,6 @@
 │   │   ├── resourceservice.py - Utilities for working with resources
 │   │   ├── reviewservice.py - Utilities for working with reviews
 │   │   └── searchutils.py - Utilities for searching
-│   ├── /scrapers/ - Scraper code
-│   │   ├── parse_helpers.py - Utilities for use in scrapers
-│   │   └── scraper.py - Base class for all scrapers
 │   ├── /static/ - Publicly-accessible static content 
 │   │   ├── /css/ - Stylesheets
 │   │   │ 	└── remedy.less - LESS for client-side styling, minified to remedy.css
@@ -30,10 +27,9 @@
 │   │   │   └── email-layout.html - Base template used for all HTML-formatted emails
 │   │   └── base.html - Base template used for all views
 │   ├── admin.py - Controller for administrative views
-│   ├── bootstrap.py - Bootstraps the database with CSV information and scraped data
 │   ├── config.py - Configuration for the web application
 │   ├── email_utils.py - Utilities for sending email
-│   ├── get_save_data.py - Runs all available scrapers
+│   ├── get_save_data.py - Class for converting RAD Records to resource/category data
 │   ├── pagination.py - Class for setting up pagination
 │   ├── radremedy.py - Configures and starts the web application
 │   ├── remedy_utils.py - General utilities (client IP retrieval, etc.)
@@ -48,4 +44,3 @@ All functionality in the application flows through `application.py`, which recog
 
 - `runserver` - Starts the application through `radremedy.py`
 - `db` - Performs database migrations using Alembic (which requires an additional argument such as `migrate`, `upgrade`, or `init`)
-- `scrape` - Runs all scrapers through `get_save_data.py`
