@@ -7,11 +7,11 @@ If you attempt to install requirements through the simple `pip install` listed b
 
 ### Installing MySQL-python
 
-The MySQL-python package may require some additional configuration initially which causes the simple installation to fail.  To work around this, grab the appropriate [MySQL-python 1.2.5 Windows binary](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python).  If you are on a 64-bit Python environment, take care to download the `MySQL-python-1.2.5.win-amd64-py2.7.exe` binary, as a 64-bit environment requires the 64-bit binary.  Otherwise, download the `MySQL-python-1.2.5.win32-py2.7.exe` binary.  Downloading and executing the wrong file for your environment will give you an error about how Python 2.7 is not installed.
+The MySQL-python package may require some additional configuration initially which causes the simple installation to fail. To work around this, grab the appropriate [MySQL-python 1.2.5 Windows binary](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python). If you are on a 64-bit Python environment, take care to download the `MySQL-python-1.2.5.win-amd64-py2.7.exe` binary, as a 64-bit environment requires the 64-bit binary. Otherwise, download the `MySQL-python-1.2.5.win32-py2.7.exe` binary. Downloading and executing the wrong file for your environment will give you an error about how Python 2.7 is not installed.
 
 ### Installing py-bcrypt
 
-The py-bcrypt package may also fail when you are attempting to install the requirements.  To work around this, you can grab the appropriate [py-bcrypt Win32](https://bitbucket.org/alexandrul/py-bcrypt/downloads) build that is suited to your Python environment (`py_bcrypt-0.4-cp27-none-win_amd64.whl` for 64-bit environments, `py_bcrypt-0.4-cp27-none-win32.whl` for 32-bit environments).
+The py-bcrypt package may also fail when you are attempting to install the requirements. To work around this, you can grab the appropriate [py-bcrypt Win32](https://bitbucket.org/alexandrul/py-bcrypt/downloads) build that is suited to your Python environment (`py_bcrypt-0.4-cp27-none-win_amd64.whl` for 64-bit environments, `py_bcrypt-0.4-cp27-none-win32.whl` for 32-bit environments).
 
 Once that file has been downloaded, you can install it using [wheel](http://legacy.python.org/dev/peps/pep-0427/), like so:
 
@@ -43,13 +43,7 @@ pip install -r dev-reqs.txt
 # further on for more information.
 python ./application.py db upgrade
 
-# Load some data into the database.
-# For now, only run this if you have a copy of our data folder.
-python ./application.py bootstrap
-
 # If you don't, you still can get some data from the scrapers.
-# The bootstrap command will run the scrapers too after the first time, 
-# so you can run these scrapers to update data.
 python ./application.py scrape
 
 # Run the app.
@@ -62,26 +56,18 @@ Then visit [http://localhost:5000/](http://localhost:5000/)
 ## Runtime Configurations
 
 Looking at the `config.py` file you can see which environment
-variables we look at. Currently, we look at 2 variables: `RAD_PRODUCTION`
-and `RAD_DATA_BASE`. 
+variables we look at. The key variable is `RAD_PRODUCTION`. 
 
 If `RAD_PRODUCTION` does not exist, the app will not be run in `debug`
-mode. If it does exists(`export RAD_PRODUCTION=1`) then the app
-will be ran in `debug` mode. It's very important to only do this
-during development due to security concerns. In the future, more
-configurations will be added for database users and passwords.
+mode. If it does exist (`export RAD_PRODUCTION=1`) then the app
+will be run in `debug` mode. It's very important to only do this
+during development due to security concerns.
 
-Another environment variable that we look for is `RAD_DATA_BASE`.
-This variable must be set to the base of the directory containing
-a copy of our folder on Dropbox. In the future it
-might be in a separate repository. We use this to populate the database
-during a bootstrapping phase, which only has to be run once.
-
-On my computer, I set the variable like this:
-
-```sh
-echo export RAD_DATA_BASE="/home/wil/Data/Trans" >> ~/.bashrc
-```
+If you are working for development, you will most likely not need
+to set any environment variables. However, the use of
+the Google Maps API or email functionality will require the
+configuration of other environment variables, which are outlined
+in the [[Deploying the App wiki page|Deploying-the-App#environment-variables]].
 
 ## Sample Database
 
