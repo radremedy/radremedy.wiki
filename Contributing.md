@@ -12,7 +12,7 @@ As of June 2015, we have gone live with the beta version of RAD Remedy and compl
 
 - More information about providers (such as insurance information, populations served, and the like)
 - Expanding the range of available searching options for providers
-- Making it easier for providers to submit and maintain information
+- Making it easier for users and providers to submit and (in the case of providers) maintain resource information
 - More information about users (such as identities and population groups)
 
 We group different enhancements into discrete [milestones](https://github.com/radremedy/radremedy/milestones) to get a rough idea of the order in which these enhancements and others should be implemented.
