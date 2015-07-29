@@ -1,28 +1,6 @@
 To get started, first make sure you have [[Python 2.7|The-Stack-(what-we-use-in-the-project)]]
 and Git installed on your computer.
 
-## A Note for Windows Developers
-
-If you attempt to install requirements through the simple `pip install` listed below, you may run into additional issues installing certain packages.
-
-### Installing MySQL-python
-
-The MySQL-python package may require some additional configuration initially which causes the simple installation to fail. To work around this, grab the appropriate [MySQL-python 1.2.5 Windows binary](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python). If you are on a 64-bit Python environment, take care to download the `MySQL-python-1.2.5.win-amd64-py2.7.exe` binary, as a 64-bit environment requires the 64-bit binary. Otherwise, download the `MySQL-python-1.2.5.win32-py2.7.exe` binary. Downloading and executing the wrong file for your environment will give you an error about how Python 2.7 is not installed.
-
-### Installing py-bcrypt
-
-The py-bcrypt package may also fail when you are attempting to install the requirements. To work around this, you can grab the appropriate [py-bcrypt Win32](https://bitbucket.org/alexandrul/py-bcrypt/downloads) build that is suited to your Python environment (`py_bcrypt-0.4-cp27-none-win_amd64.whl` for 64-bit environments, `py_bcrypt-0.4-cp27-none-win32.whl` for 32-bit environments).
-
-Once that file has been downloaded, you can install it using [wheel](http://legacy.python.org/dev/peps/pep-0427/), like so:
-
-```sh
-# First make sure wheel is installed.
-pip install wheel
-
-# Then use wheel to install the package.
-wheel install <path to wheel file>
-```
-
 ## Setup Process
 
 ```sh
@@ -35,6 +13,7 @@ cd ./radremedy/
 # notice we don't install the traditional requirements.txt file
 # this is because requirements.txt has requirements needed
 # for production only
+# This may fail on Windows - if so, see the following section
 pip install -r dev-reqs.txt
 
 # Create a blank database if you don't already have one.
@@ -49,6 +28,28 @@ python ./application.py runserver
 ```
 
 Then visit [http://localhost:5000/](http://localhost:5000/)
+
+### A Note for Windows Developers
+
+If you attempt to install requirements through the simple `pip install` listed above, you may run into issues with certain packages.
+
+#### Installing MySQL-python
+
+The MySQL-python package may require some additional configuration initially which causes the simple installation to fail. To work around this, grab the appropriate [MySQL-python 1.2.5 Windows binary](http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python). If you are on a 64-bit Python environment, take care to download the `MySQL-python-1.2.5.win-amd64-py2.7.exe` binary, as a 64-bit environment requires the 64-bit binary. Otherwise, download the `MySQL-python-1.2.5.win32-py2.7.exe` binary. Downloading and executing the wrong file for your environment will give you an error about how Python 2.7 is not installed.
+
+#### Installing py-bcrypt
+
+The py-bcrypt package may also fail when you are attempting to install the requirements. To work around this, you can grab the appropriate [py-bcrypt Win32](https://bitbucket.org/alexandrul/py-bcrypt/downloads) build that is suited to your Python environment (`py_bcrypt-0.4-cp27-none-win_amd64.whl` for 64-bit environments, `py_bcrypt-0.4-cp27-none-win32.whl` for 32-bit environments).
+
+Once that file has been downloaded, you can install it using [wheel](http://legacy.python.org/dev/peps/pep-0427/), like so:
+
+```sh
+# First make sure wheel is installed.
+pip install wheel
+
+# Then use wheel to install the package.
+wheel install <path to wheel file>
+```
 
 ## Runtime Configurations
 
