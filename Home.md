@@ -2,7 +2,9 @@
 
 LGBTQAI groups often want to provide lists of local references for businesses and healthcare organizations that are community allies. Currently, each group creates and maintains their own resource list. These lists are often cumbersome to maintain, and therefore are often out of date or poorly organized. Moreover, these groups often provide a simple list of references, without any evaluations as to how well these resources meet the needs of trans and queer individuals. Even if such evaluations are provided, it can put these community groups in an awkward spot, particularly when the evaluations are negative in tone.
 
-The goal of this project is to create a central database where local organizations can add resources that they know about. Then, they can create a list of resources in their area using their own data and data provided by other people to create a constantly updating list of resources that is easy to maintain. Hopefully, this will result in more complete and up to date resources for every part of this community.
+The goal of this project is to create a central database that aggregates these different providers and supplements each provider with additional information that local community organizations may lack. 
+
+Individual users will be able to search and review these providers and submit suggestions for new providers in the database. Providers and their parent organizations will be able to suggest corrections to their information to ensure that is up to date, but will not have the ability to control the content of reviews that individuals have submitted. 
 
 ## The Solution
 
