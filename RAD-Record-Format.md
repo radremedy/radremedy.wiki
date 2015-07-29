@@ -1,18 +1,20 @@
 ## Introduction
 
-The RAD Record format defines what a flat record should look like.
-It's a unifying format that is used throughout the application.
+The RAD Record format defines what a resource should look like.
+It's a unifying format that is used to get data into (and later on,
+potentially out of) the main application.
 
-This record is passed around the different components of the application
-to keep a consistent data format. Also it is a good model for other people
-in the team who are collecting outside data. It gives our data collection some backbone.
+This ensures a consistent data format that can be used by various
+external data sources and import processes without any foreknowledge
+about the underlying database structure.
 
-For example, when a scraper is run, it returns a list of `RadRecord`s. Then, various
-middleware modules take these records and call functions that accept `RadRecord`s. 
-Those  functions create and save database records from them. 
+For example, CSVs and other spreadsheets containing resource information
+to import should have columns that match up with this format.
 
-That way, the scraper doesn't have to know about the database, 
-and the database models aren't structured around the scrapers.
+In the future, any automated processes that are employed should similarly 
+generate a list of `RadRecord`s that can be processed by the main application. 
+If we get to the point where we want to synchronize our data with third-party
+providers, we can similarly export our resource data using this format.
 
 ## Fields
 
