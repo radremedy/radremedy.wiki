@@ -29,15 +29,14 @@
 │   ├── admin.py - Controller for administrative views
 │   ├── config.py - Configuration for the web application
 │   ├── email_utils.py - Utilities for sending email
-│   ├── get_save_data.py - Class for converting RAD Records to resource/category data
-│   ├── pagination.py - Class for setting up pagination
+│   ├── pagination.py - Module for setting up pagination
 │   ├── radremedy.py - Configures and starts the web application
 │   ├── remedy_utils.py - General utilities (client IP retrieval, etc.)
 │   └── remedyblueprint.py - Controller for all general-purpose views
 ├── /scripts/ - Utility scripts for importing data
 ├── application.py - Main entry point for the application
-├── dev-reqs.txt - List of development dependencies
-└── requirements.txt - List of production dependencies
+├── dev-reqs.txt - List of development dependencies installable via pip
+└── requirements.txt - List of production dependencies installable via pip
 ```
 
 All functionality in the application flows through `application.py`, which recognizes the following arguments:
