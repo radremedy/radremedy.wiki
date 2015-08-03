@@ -111,7 +111,7 @@ This means that the middleware interprets a `category_name` value of
 "MTF Facial Feminization" and "MTF Tracheal Shave" categories.
 
 If both are provided, the middleware will prefer the `category_names` field.
-If only a `category_name` is provided, the middleware will split that field
+If only a `category_name` field is provided, the middleware will split that field
 using semicolons and will update the `category_names` field with the result.
 This is handled by the `RadRecord.convert_category_name` function.
 
@@ -122,11 +122,11 @@ Populations work in much the same way as the aforementioned categories. More tha
 For more advanced scrapers that can read in lists of data, the `population_tags` field is provided so that those scrapers can simply provide a list of population names.
 
 For more rudimentary import processes, like from a CSV file, the `population_names`
-field is provided. To support multiple categories, this field is treated
+field is provided. To support multiple populations, this field is treated
 by the middleware as a delimited string, separated by semicolons.
 
-If both are provided, the middleware will prefer the `population_names` field.
-This is because when provided, the middleware will split that field
+If both are provided, the middleware will prefer the `population_tags` field.
+If only a `population_names` field is provided, the middleware will split that field
 using semicolons and will update the `population_tags` field with the result.
 This is handled by the `RadRecord.convert_population_names` function.
 
@@ -137,7 +137,7 @@ The `radrecord` format is defined in a separate
 
 You can install this format through the use of `pip`:
 ```sh
-pip install git+https://git@github.com/radremedy/radrecord@v1.4.0
+pip install git+https://git@github.com/radremedy/radrecord@v1.4.1
 ```
 
 Note that the installation references a specific radrecord version.
