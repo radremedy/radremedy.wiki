@@ -41,6 +41,9 @@ correspond with the field names below.
 * One or more categories, which can take one of two forms:
     * A delimited string (separated by semicolons) of category names - `category_name` (the CSV importer process will also accept `category`)
     * A list of different category names - `category_names`
+* One or more populations, which can take one of two forms:
+    * A delimited string (separated by semicolons) of population names - `population_names`
+    * A list of different population names - `population_tags`
 * Procedure Type - `procedure_type`
 * Referral Source - `source`
 * Office Hours - `hours`
@@ -112,6 +115,21 @@ If only a `category_name` is provided, the middleware will split that field
 using semicolons and will update the `category_names` field with the result.
 This is handled by the `RadRecord.convert_category_name` function.
 
+### Tracking Populations
+
+Populations work in much the same way as the aforementioned categories. More than one population can be specified on a resource.
+
+For more advanced scrapers that can read in lists of data, the `population_tags` field is provided so that those scrapers can simply provide a list of population names.
+
+For more rudimentary import processes, like from a CSV file, the `population_names`
+field is provided. To support multiple categories, this field is treated
+by the middleware as a delimited string, separated by semicolons.
+
+If both are provided, the middleware will prefer the `population_names` field.
+This is because when provided, the middleware will split that field
+using semicolons and will update the `population_tags` field with the result.
+This is handled by the `RadRecord.convert_population_names` function.
+
 ## Using RadRecords
 
 The `radrecord` format is defined in a separate 
@@ -119,7 +137,7 @@ The `radrecord` format is defined in a separate
 
 You can install this format through the use of `pip`:
 ```sh
-pip install git+https://git@github.com/radremedy/radrecord@v1.3.0
+pip install git+https://git@github.com/radremedy/radrecord@v1.4.0
 ```
 
 Note that the installation references a specific radrecord version.
