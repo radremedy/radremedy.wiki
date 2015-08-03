@@ -25,8 +25,14 @@ npi               |Unicode(10)    |Y    |
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 last_updated      |DateTime       |N    |Default to datetime.datetime.utcnow
 date_verified     |Date           |Y    |
+submitted_user_id |Integer        |Y    |FK to Users table
+submitted_user    |*Relationship* |Y    |Backref as "submittedresources", dynamic
+submitted_ip      |Unicode(45)    |Y    |
+submitted_date    |DateTime       |Y    |
+is_approved       |Boolean        |N    |Default to True, server default to True
 categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
-category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories on save; used for text searching
+populations       |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
+category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories/resources on save; used for text searching
 
 ## Category
 
@@ -35,7 +41,7 @@ This stores all available categories for resources. A resource can belong to any
 Column Name       |Type           |Null?|Other Notes
 ------------------|---------------|:---:|-----------
 id                |Integer        |N    |PK, identity
-name              |Unicode(50)    |N    |Unique, included in Resource.category_text generation
+name              |Unicode(100)   |N    |Unique, included in Resource.category_text generation
 description       |UnicodeText    |Y    |
 keywords          |UnicodeText    |Y    |Included in Resource.category_text generation
 visible           |Boolean        |N    |Default to True
@@ -71,6 +77,7 @@ display_name      |Unicode(100)   |N    |
 email_activated   |Boolean        |N    |Default to True on server, False on model
 reset_pass_date   |DateTime       |Y    |
 email_code        |Unicode(36)    |Y    |
+populations       |*Relationship* |N/A  |Many-to-many, modeled by UserPopulation
 
 ## LoginHistory
 
@@ -91,6 +98,39 @@ The `failure_reason` is a string value, which, when provided, will be one of the
 - Deactivated
 - Not Confirmed
 
+## Population
+
+This stores all available populations for resources and users. A resource or user can belong to any number of populations.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+name              |Unicode(100)   |N    |Unique, included in Resource.category_text generation
+description       |UnicodeText    |Y    |
+keywords          |UnicodeText    |Y    |Included in Resource.category_text generation
+visible           |Boolean        |N    |Default to True
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+resources         |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
+users             |*Relationship* |N/A  |Many-to-many, modeled by UserPopulation
+
+## ResourcePopulation
+
+This stores the many-to-many relationships between resources and populations.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+resource_id       |Integer        |N    |PK, FK to Resources table
+population_id     |Integer        |N    |PK, FK to Populations table
+
+## UserPopulation
+
+This stores the many-to-many relationships between users and populations.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+user_id           |Integer        |N    |PK, FK to Users table
+population_id     |Integer        |N    |PK, FK to Populations table
+
 ## Review
 
 This stores reviews that individuals have made for resources.
@@ -105,6 +145,7 @@ staff_rating      |Integer        |Y    |Scaled from 1-5
 composite_rating  |Float          |Y    |Average of non-null ratings; calculated on save
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+ip                |Unicode(45)    |Y    |
 resource_id       |Integer        |N    |FK to Resources table
 resource          |*Relationship* |N    |Backref as "reviews", dynamic
 user_id           |Integer        |N    |FK to Users table
