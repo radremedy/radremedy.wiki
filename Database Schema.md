@@ -161,3 +161,32 @@ are pointed to this new review.
 
 Similarly, when a user's review is deleted, these values are again updated
 to point to the newest visible review left by that user, if there is one.
+
+## ResourceReviewScore
+
+This stores aggregated sets of review scores for per resource and population (based on the users that have reviewed the resource and claimed a particular identity).
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+resource_id       |Integer        |N    |PK, FK to Resources table
+population_id     |Integer        |N    |PK, *not* an FK to Populations (see notes)
+num_ratings       |Integer        |N    |Count of reviews
+first_reviewed    |DateTime       |N    |Minimum of Review.date_created
+last_reviewed     |DateTime       |N    |Maximum of Review.date_created
+rating_avg        |Float          |Y    |Average of Review.rating
+intake_rating_avg |Float          |Y    |Average of Review.intake_rating
+staff_rating_avg  |Float          |Y    |Average of Review.staff_rating
+resource          |*Relationship* |N    |Backref as "aggregateratings", dynamic
+population        |*Relationship* |Y    |No backref (see notes)
+
+This table is periodically cleared out and refreshed asynchronously by a script that runs in the background (`/scripts/calculate_review_aggregates.sql`). Because of that, there is no autoincrementing identity column and the composite primary key consists of the `resource_id` and `population_id` columns.
+
+It was originally envisioned that the `population_id` column would be a nullable column, with `NULL` indicating that the aggregate scores were for *all* reviews on a resource. However, SQLite doesn't support nullable columns being used in a composite primary key, so we had to compromise by instead using a `population_id` of `0` for the top-level review scores.
+
+Instead of seeding in a population with an ID of 0 (which would have entailed all sorts of special filtering throughout the application), we decided to instead make this column *not* use a foreign key relationship. Because of that, we also did not need to add any sort of backref to the relationship to handle cascading deletion.
+
+However, to ensure that SQLAlchemy could properly handle the relationship, we used a more complex modeling which [joins without an explicit foreign key relationship](http://docs.sqlalchemy.org/en/rel_0_9/orm/join_conditions.html#specifying-alternate-join-conditions).
+
+At the moment, we only show aggregated review scores for the top-level component or for any active identities that the current user claims. That second part is the key - if a population is deleted for whatever reason, we can rely on that claimed identity filtering to ensure that the user does not see references to nonexistent populations.
+
+The next time the calculation script runs, it will end up not creating any aggregates for that now-deleted population and therefore the aggregates in our table will eventually reach a consistent state.
