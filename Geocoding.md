@@ -47,8 +47,3 @@ To accommodate this system, the main resource record was extended with the follo
 
 When we perform other imports into the system from CSV imports and the like, these four properties will need to be updated through an invocation of the geocoding utility.  Note that if a user is manually creating or editing a resource, the geocoding will happen in the client-side UI.
 
-## Future Areas of Development
-
-### Tracking User Locations
-
-As we flesh out the user profile system, we will most likely want to store some sort of information about the user's address, so that we can provide the most relevant resources that are near their location. Failing that, we can try to use the [HTML5 Location API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/Using_geolocation) to try and get the appropriate location when someone is logged in or does not have an address provided.
