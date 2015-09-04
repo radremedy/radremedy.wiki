@@ -47,10 +47,29 @@ correspond with the field names below.
 * Procedure Type - `procedure_type`
 * Referral Source - `source`
 * Office Hours - `hours`
+* Hospital Affiliation(s) - `hospital_affiliation`
+* [WPATH](http://www.wpath.org/) Standards of Care - `is_wpath`
+* Informed Consent/[ICATH](http://www.icath.org/) - `is_icath`
+* ADA/Wheelchair Accessible - `wheelchair_accessible`
+* Has Sliding Fee Structure - `sliding_scale`
 * [NPI (National Provider Identifier)](https://en.wikipedia.org/wiki/National_Provider_Identifier) - `npi`
 * Administrative notes (not user-facing) - `notes`
 * Date verified (in `YYYY-MM-DD` format, not user-facing) - `date_verified`
 * Visible - `visible` *[Defaulted to true]*
+
+### Flag Fields
+
+The following fields are flags:
+
+* `is_wpath`
+* `is_icath`
+* `wheelchair_accessible`
+* `sliding_scale`
+* `visible` (Defaults to true if there is no column, defaults to false if there is a column with a blank value)
+
+When `RadRecords` are converted to resource information by the main application, string values are converted to strongly-typed Boolean values. Values of "True", "T", "Yes", "Y", or "1" are interpreted as True and values of "False", "F", "No", "N", or "0" are interpreted as False. Unrecognized values are interpreted as blank.
+
+Unless otherwise mentioned above, a blank value is interpreted as unknown or otherwise not available instead of defaulting simply to True or False.
 
 ### Referral Sources
 
@@ -169,6 +188,6 @@ name of the institution or practitioner that is a resource.
 In addition, if the `date_verified` value is provided, it
 must successfully parse into a date using a `YYYY-MM-DD` format.
 
-Before being saved to a database or something similar, a record should be valid.
+Before being saved to a database or something similar, a record should be valid. In addition, the `normalize_record` method should be employed to ensure that the data is as strongly-typed as possible for use in application code.
 
 Underneath the hood, a `RadRecord` is a [Python named tuple](https://docs.python.org/2/library/collections.html#collections.namedtuple).  Because of this, keep in mind that directly-modifying fields in the `RadRecord` will not work as you might expect - instead, you will need to make use of the [replace function](https://docs.python.org/2/library/collections.html#collections.somenamedtuple._replace) and work with the new `RadRecord` returned by that function.
