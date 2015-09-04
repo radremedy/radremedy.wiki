@@ -34,6 +34,18 @@ categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCatego
 populations       |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
 category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories/resources on save; used for text searching
 
+## CategoryGroup
+
+This provides high-level groupings for groups to be displayed in a more orderly format.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+name              |Unicode(100)   |N    |Unique
+description       |UnicodeText    |Y    |
+grouporder        |Float          |N    |Default to 0.0
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+
 ## Category
 
 This stores all available categories for resources. A resource can belong to any number of categories.
@@ -44,6 +56,8 @@ id                |Integer        |N    |PK, identity
 name              |Unicode(100)   |N    |Unique, included in Resource.category_text generation
 description       |UnicodeText    |Y    |
 keywords          |UnicodeText    |Y    |Included in Resource.category_text generation
+grouping_id       |Integer        |Y    |FK to CategoryGroup table, ON DELETE SET NULL
+grouping          |*Relationship* |Y    |Backref as "categories", dynamic
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 resources         |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
@@ -98,6 +112,18 @@ The `failure_reason` is a string value, which, when provided, will be one of the
 - Deactivated
 - Not Confirmed
 
+## PopulationGroup
+
+This provides high-level groupings for populations to be displayed in a more orderly format.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+name              |Unicode(100)   |N    |Unique
+description       |UnicodeText    |Y    |
+grouporder        |Float          |N    |Default to 0.0
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+
 ## Population
 
 This stores all available populations for resources and users. A resource or user can belong to any number of populations.
@@ -108,6 +134,8 @@ id                |Integer        |N    |PK, identity
 name              |Unicode(100)   |N    |Unique, included in Resource.category_text generation
 description       |UnicodeText    |Y    |
 keywords          |UnicodeText    |Y    |Included in Resource.category_text generation
+grouping_id       |Integer        |Y    |FK to PopulationGroup table, ON DELETE SET NULL
+grouping          |*Relationship* |Y    |Backref as "populations", dynamic
 visible           |Boolean        |N    |Default to True
 date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
 resources         |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
