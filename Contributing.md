@@ -2,7 +2,7 @@ The [[Home|Home]] page describes the overall aims of the project and its differe
 
 ## Contribution Policy and Guidelines
 
-All contributions are subject to the [MIT license](https://github.com/radremedy/radremedy/blob/master/LICENSE).
+All contributions are subject to [Mozilla Public License v2.0](https://github.com/radremedy/radremedy/blob/master/LICENSE). Under the terms of this License, you represent that you have sufficient rights to grant the rights to your Contributions conveyed by this License.
 
 Our documentation guidelines for Python code can be viewed at the [[Docstring Policy wiki page|Docstring-Policy]]. JavaScript code should be generally documented using the [JSDoc format](http://usejsdoc.org/). A policy for documenting other types of code has not yet been discussed.
 
