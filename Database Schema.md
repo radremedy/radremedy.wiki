@@ -4,35 +4,41 @@ This gives an overview of the overall schema used for the database.
 
 This is the main table in which all of the providers/resources are stored.
 
-Column Name       |Type           |Null?|Other Notes
-------------------|---------------|:---:|-----------
-id                |Integer        |N    |PK, identity
-name              |Unicode(250)   |N    |
-organization      |Unicode(500)   |Y    |
-description       |UnicodeText    |Y    |
-visible           |Boolean        |N    |Default to True
-address           |Unicode(500)   |Y    |
-latitude          |Float          |Y    |
-longitude         |Float          |Y    |
-location          |Unicode(500)   |Y    |A short summary of the location for search results
-email             |Unicode(250)   |Y    |
-phone             |Unicode(50)    |Y    |
-fax               |Unicode(50)    |Y    |
-url               |Unicode(500)   |Y    |
-hours             |UnicodeText    |Y    |
-source            |UnicodeText    |Y    |
-npi               |Unicode(10)    |Y    |
-date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
-last_updated      |DateTime       |N    |Default to datetime.datetime.utcnow
-date_verified     |Date           |Y    |
-submitted_user_id |Integer        |Y    |FK to Users table
-submitted_user    |*Relationship* |Y    |Backref as "submittedresources", dynamic
-submitted_ip      |Unicode(45)    |Y    |
-submitted_date    |DateTime       |Y    |
-is_approved       |Boolean        |N    |Default to True, server default to True
-categories        |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
-populations       |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
-category_text     |UnicodeText    |Y    |Will be updated to include text of all associated categories/resources on save; used for text searching
+Column Name           |Type           |Null?|Other Notes
+----------------------|---------------|:---:|-----------
+id                    |Integer        |N    |PK, identity
+name                  |Unicode(250)   |N    |
+organization          |Unicode(500)   |Y    |
+description           |UnicodeText    |Y    |
+visible               |Boolean        |N    |Default to True
+address               |Unicode(500)   |Y    |
+latitude              |Float          |Y    |
+longitude             |Float          |Y    |
+location              |Unicode(500)   |Y    |A short summary of the location for search results
+email                 |Unicode(250)   |Y    |
+phone                 |Unicode(50)    |Y    |
+fax                   |Unicode(50)    |Y    |
+url                   |Unicode(500)   |Y    |
+hours                 |UnicodeText    |Y    |
+source                |UnicodeText    |Y    |
+npi                   |Unicode(10)    |Y    |
+notes                 |UnicodeText    |Y    |
+is_icath              |Boolean        |Y    |
+is_wpath              |Boolean        |Y    |
+is_accessible         |Boolean        |Y    |
+has_sliding_scale     |Boolean        |Y    |
+hospital_affiliation  |UnicodeText    |Y    |
+date_created          |DateTime       |N    |Default to datetime.datetime.utcnow
+last_updated          |DateTime       |N    |Default to datetime.datetime.utcnow
+date_verified         |Date           |Y    |
+submitted_user_id     |Integer        |Y    |FK to Users table
+submitted_user        |*Relationship* |Y    |Backref as "submittedresources", dynamic
+submitted_ip          |Unicode(45)    |Y    |
+submitted_date        |DateTime       |Y    |
+is_approved           |Boolean        |N    |Default to True, server default to True
+categories            |*Relationship* |N/A  |Many-to-many, modeled by ResourceCategory
+populations           |*Relationship* |N/A  |Many-to-many, modeled by ResourcePopulation
+category_text         |UnicodeText    |Y    |Will be updated to include text of all associated categories/resources on save; used for text searching
 
 ## CategoryGroup
 
