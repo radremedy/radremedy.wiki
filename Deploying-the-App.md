@@ -75,6 +75,10 @@ The Apache access and error logs are available at `/home/radremedy/logs/user`. E
 
 In addition, Python errors are tracked in a separate log file at `/home/radremedy/python.log`.
 
+## Cron Jobs
+
+At the moment, we have a single cron job responsible for calculating review aggregates (per resource, per associated identity of the reviewing user(s)). This runs every 10 minutes and invokes the [/scripts/calculate_review_aggregates.sql](https://github.com/radremedy/radremedy/blob/master/scripts/calculate_review_aggregates.sql) script to clear out existing aggregates and refresh the data with updated calculations.
+
 ## Initial Setup
 
 Hopefully we won't have to do this ever again, but here's the process used to set the environment up initially.
