@@ -4,6 +4,20 @@ The [[Home|Home]] page describes the overall aims of the project and its differe
 
 All contributions are subject to [Mozilla Public License v2.0](https://github.com/radremedy/radremedy/blob/master/LICENSE). Under the terms of this License, you represent that you have sufficient rights to grant the rights to your Contributions conveyed by this License.
 
+When working on Python code, please ensure it is consistent with our standards. We use [flake8](https://pypi.python.org/pypi/flake8) to perform linting with a handful of customizations. The rules are outlined in the `setup.cfg` file in the root of the repository. After making changes, you can run the linter using our `check-standards` scripts, also in the root of the repository.
+
+On Windows, there is a batch script:
+
+```sh
+check-standards.bat
+```
+
+On other environments, we have an equivalent shell script:
+
+```sh
+./check-standards.sh
+```
+
 Our documentation guidelines for Python code can be viewed at the [[Docstring Policy wiki page|Docstring-Policy]]. JavaScript code should be generally documented using the [JSDoc format](http://usejsdoc.org/). A policy for documenting other types of code has not yet been discussed.
 
 ## Overall Status
