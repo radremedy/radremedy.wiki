@@ -1,12 +1,19 @@
 To get started, first make sure you have [[Python 2.7|The-Stack-(what-we-use-in-the-project)]]
 and Git installed on your computer.
 
+The `pip` utility must also be included as part of your Python installation ([included by default as of Python 2.7.9](https://pip.pypa.io/en/stable/installing/)).
+
+If you are on Windows, you may also need to ensure that Python 2.7 is included in your `PATH`. Assuming a default installation location of `C:\Python27\`, both `C:\Python27\` **and** `C:\Python27\Scripts\` must be listed in your `PATH`. Note that PATH changes may not immediately propagate and may require restarting your command prompt session.
+
 ## Setup Process
 
+First, [create a fork](https://help.github.com/articles/fork-a-repo/) of the [radremedy repository](https://github.com/radremedy/radremedy) for your own account.
+
+Then, open up a shell with access to Git in the folder containing your GitHub projects:
+
 ```sh
-# Copy the project into your computer.
-# Optionally, fork your own copy of the code and work from there
-git clone https://github.com/radremedy/radremedy
+# Create a local clone of your fork
+git clone https://github.com/<YOUR USERNAME>/radremedy
 cd ./radremedy/
 
 # Install the requirements for the project.
