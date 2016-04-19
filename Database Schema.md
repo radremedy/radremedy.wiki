@@ -23,6 +23,7 @@ hours                 |UnicodeText    |Y    |
 source                |UnicodeText    |Y    |
 npi                   |Unicode(10)    |Y    |
 notes                 |UnicodeText    |Y    |
+advisory_notes        |UnicodeText    |Y    |
 is_icath              |Boolean        |Y    |
 is_wpath              |Boolean        |Y    |
 is_accessible         |Boolean        |Y    |
@@ -224,3 +225,19 @@ However, to ensure that SQLAlchemy could properly handle the relationship, we us
 At the moment, we only show aggregated review scores for the top-level component or for any active identities that the current user claims. That second part is the key - if a population is deleted for whatever reason, we can rely on that claimed identity filtering to ensure that the user does not see references to nonexistent populations.
 
 The next time the calculation script runs, it will end up not creating any aggregates for that now-deleted population and therefore the aggregates in our table will eventually reach a consistent state.
+
+## News
+
+This contains the news posts to be displayed on the site.
+
+Column Name       |Type           |Null?|Other Notes
+------------------|---------------|:---:|-----------
+id                |Integer        |N    |PK, identity
+subject           |Unicode(500)   |N    |
+author            |Unicode(500)   |N    |
+summary           |UnicodeText    |N    |
+body              |UnicodeText    |N    |
+date_created      |DateTime       |N    |Default to datetime.datetime.utcnow
+visible           |Boolean        |N    |Default to True
+
+The `summary` field is intended to be plain text that is displayed as an overall summary for the article on the front page and lists of news posts. The full `body` is displayed for the individual news posting itself and can contain HTML.
